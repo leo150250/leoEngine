@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<title>LeoEngine IDE</title>
+		<link rel="stylesheet" href="leoEngine.css">
+		<style>
+			.mfc-app {
+				display: flex;
+				flex-direction: column;
+				height: 100vh;
+				width: 100vw;
+			}
+			.mfc-topbar {
+				height: 40px;
+				background: linear-gradient(90deg, #23234a 60%, #1a1a36 100%);
+				color: #fff;
+				display: flex;
+				align-items: center;
+				padding: 0 1rem;
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				border-bottom: 2px solid #5262cf;
+				box-shadow: 0 2px 8px #0003;
+				font-size: 1.1rem;
+			}
+			.mfc-main {
+				flex: 1;
+				display: flex;
+				min-height: 0;
+			}
+			.mfc-left, .mfc-right {
+				width: 220px;
+				background: #18183a;
+				border-right: 1px solid #23234a;
+				border-left: 1px solid #23234a;
+				display: flex;
+				flex-direction: column;
+				padding: 0.5rem;
+				overflow-y: auto;
+			}
+			.mfc-left {
+				border-right: 1px solid #23234a;
+			}
+			.mfc-right {
+				border-left: 1px solid #23234a;
+			}
+			.mfc-center {
+				flex: 1;
+				background: #22224a;
+				display: flex;
+				flex-direction: column;
+				padding: 0.5rem;
+				overflow-y: auto;
+			}
+			.mfc-bottom {
+				height: 80px;
+				background: #18183a;
+				border-top: 2px solid #5262cf;
+				color: #fff;
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				display: flex;
+				align-items: center;
+				padding: 0 1rem;
+				box-shadow: 0 -2px 8px #0003;
+			}
+		</style>
+	</head>
+	<body>
+		<dialog id="welcome">
+			<h1>LeoEngine IDE</h1>
+			<div class="buttons grid">
+				<button onclick="createNewProject()">Novo projeto</button>
+				<button>Carregar projeto</button>
+				<button>Configurações</button>
+				<button>Ajuda</button>
+			</div>
+		</dialog>
+		<div class="mfc-app">
+			<div class="mfc-topbar">
+				leoEngine IDE - Barra Superior
+			</div>
+			<div class="mfc-main">
+				<div class="mfc-left">
+					<h3>Divisória Esquerda</h3>
+					<!-- Conteúdo lateral esquerda -->
+				</div>
+				<div class="mfc-center">
+					<h2>Área Central</h2>
+					<!-- Conteúdo principal -->
+				</div>
+				<div class="mfc-right">
+					<h3>Divisória Direita</h3>
+					<!-- Conteúdo lateral direita -->
+				</div>
+			</div>
+			<div class="mfc-bottom">
+				Divisória Inferior - Status ou Logs
+			</div>
+		</div>
+		<script src="leoEngine.js"></script>
+		<script src="leoEngine_IDE.js"></script>
+	</body>
+</html>
