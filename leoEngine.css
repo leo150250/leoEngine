@@ -4,6 +4,18 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	color: #FFF;
+	font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+fieldset {
+	flex-grow: 2;
+	margin: 0px;
+	border-color: #5262cf80;
+	padding: 0.25em;
+}
+fieldset legend {
+	background-color: #5262cf80;
+	padding: 0.25em 0.5em;
 }
 button {
 	color: #FFF;
@@ -29,9 +41,7 @@ canvas {
 }
 dialog {
 	background-color: #101d42aa;
-	color: #FFF;
 	border: 1px solid #6f83c4;
-	font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 	padding: 0px;
 	overflow: hidden;
 	border-radius: none;
@@ -77,4 +87,61 @@ dialog .buttons.grid > button {
 .flexList > button {
 	text-align: left;
 	display: flex;
+}
+.mfc-app {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	width: 100vw;
+}
+.mfc-topbar {
+	height: 40px;
+	background: linear-gradient(90deg, #23234a 60%, #1a1a36 100%);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	padding: 0 1rem;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	border-bottom: 2px solid #5262cf;
+	box-shadow: 0 2px 8px #0003;
+	font-size: 1.1rem;
+}
+.mfc-main {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+.mfc-left, .mfc-right {
+	width: 220px;
+	background: #18183a;
+	border-right: 1px solid #23234a;
+	border-left: 1px solid #23234a;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+}
+.mfc-left {
+	border-right: 1px solid #23234a;
+}
+.mfc-right {
+	border-left: 1px solid #23234a;
+}
+.mfc-center {
+	flex: 1;
+	background: #22224a;
+	display: flex;
+	flex-direction: column;
+	padding: 0.5rem;
+	overflow-y: auto;
+}
+.mfc-bottom {
+	height: 80px;
+	background: #18183a;
+	border-top: 2px solid #5262cf;
+	color: #fff;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	display: flex;
+	align-items: center;
+	padding: 0 1rem;
+	box-shadow: 0 -2px 8px #0003;
 }

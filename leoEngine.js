@@ -1,4 +1,5 @@
 //Variáveis
+var onIDE = false;
 var canvas = Element;
 var ctx = CanvasRenderingContext2D;
 console.log("START LeoWebEngine 0.0.0.1");
@@ -61,7 +62,7 @@ class Loader {
 		setTimeout(()=>{this.isRunning()},500);
 	}
 	isRunning() {
-		if ((!this.run) && (this.norun)) {
+		if ((!this.run) && (this.norun) && (!onIDE)) {
 			console.warn("Engine successfully loaded but no Render Window detected.");
 		}
 	}
@@ -69,7 +70,7 @@ class Loader {
 		this.norun = false;
 		if ((this.loaders == 0) && (!this.run)) {
 			this.run = true;
-			console.info("RUN - "+resources.length+" resources loaded");
+			console.info("RUN - "+assets.length+" assets loaded");
 		}
 		return this.run;
 	}
@@ -81,12 +82,12 @@ class Loader {
 	}
 }
 const loader = new Loader();
-var resources = [];
-class Resource {
+var assets = [];
+class Asset {
 	constructor() {
 		this.loaded = false;
 		loader.add();
-		resources.push(this);
+		assets.push(this);
 	}
 	ok() {
 		if (!this.loaded) {
@@ -158,7 +159,7 @@ class Vec2 {
 	}
 }
 var textures = [];
-class Texture extends Resource {
+class Texture extends Asset {
 	constructor(argImg) {
 		super();
 
@@ -189,7 +190,7 @@ class Texture extends Resource {
 	}
 }
 var sprites = [];
-class Sprite extends Resource {
+class Sprite extends Asset {
 	constructor(argImg,argPos = new Vec2(),argW = -1,argH = -1,argImageNumber = 1) {
 		super();
 
@@ -281,7 +282,7 @@ var instances = [];
  * @param {Sprite} argSprite A sprite que representa esta instância
  * @param {Vec2} argPos A posição desta instância na cena
  */
-class Instance extends Resource {
+class Instance extends Asset {
 	constructor(argSprite,argPos = new Vec2()) {
 		super();
 
@@ -369,6 +370,7 @@ class Instance extends Resource {
 	}
 }
 
+var scenes = [];
 class RenderWindow {
 	constructor(argW,argH,argTitle) {
 		this.canvas = document.createElement("canvas");
@@ -377,22 +379,26 @@ class RenderWindow {
 		this.canvas.width = this.w;
 		this.canvas.height = this.h;
 		this.ctx = this.canvas.getContext("2d");
-		document.body.appendChild(this.canvas);
 		this.update = null;
 		this.clearDraw = true;
+		this.title = argTitle;
 		
-		let title = document.getElementsByTagName("title");
-		if (title.length == 0) {
-			title = document.createElement("title");
-			document.head.appendChild(title);
+		let pageTitle = document.getElementsByTagName("title");
+		if (pageTitle.length == 0) {
+			pageTitle = document.createElement("title");
+			document.head.appendChild(pageTitle);
 		} else {
-			title = title[0];
+			pageTitle = pageTitle[0];
 		}
-		title.innerText = argTitle;
-
-		showWindow(this);
-
-		this.setFramerateLimit(60);
+		if (!onIDE) {
+			pageTitle.innerText = this.title;
+			document.body.appendChild(this.canvas);
+			showWindow(this);
+			this.setFramerateLimit(60);
+		} else {
+			pageTitle.innerText = this.title + " | LeoEngine";
+		}
+		scenes.push(this);
 	}
 	preInnerLogic() {
 		//Nada ainda!

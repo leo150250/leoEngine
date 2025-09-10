@@ -1,32 +1,73 @@
+onIDE = true;
+noFile = true;
+
 const dialogWelcome = document.getElementById("welcome");
 const divRecentProjectsList = document.getElementById("recentProjectsList");
-dialogWelcome.showModal();
+const divAssetList = document.getElementById("assetList");
+
+if (!noFile) {
+	dialogWelcome.showModal();
+}
 var arquivos = [];
 var projetosRecentes = [];
 var project = null;
+var dom = document.implementation.createDocument(null,"leoEngineProject");
+var content = {};
+class Content {
+	constructor(argHandle,argObject) {
+		this.handle = argHandle;
+		this.object = argObject;
+		this.type = typeof argObject;
+		this.file = null;
+		this.elAsset = document.createElement("div");
+		this.elAsset.classList.add(this.object.constructor.name);
+		this.elAsset.innerHTML = this.handle;
+		divAssetList.appendChild(this.elAsset);
 
+		if (!noFile) {
+			this.file = project.createFile(this.type + "/" + this.handle + ".xml");
+		}
+		content[this.handle] = this;
+	}
+}
 
 class Project {
 	constructor(argDirectoryHandle,argName) {
 		this.dh = argDirectoryHandle;
 		this.name = argName;
+		this.xml = dom.documentElement;
+		this.project = dom.createElement("project");
+		this.project.setAttribute("name",this.name);
+		this.xml.appendChild(this.project);
+		this.createScene();
 	}
 	async createFile(argFile,argDir = "") {
-		let projectDirHandle = await this.dh.getDirectoryHandle(`${this.name}.leo${argDir}`, {create: true});
-		let fileHandle = await projectDirHandle.getFileHandle(argFile, {create: true});
-		return fileHandle;
+		if (!noFile) {
+			let projectDirHandle = await this.dh.getDirectoryHandle(`${this.name}.leo${argDir}`, {create: true});
+			let fileHandle = await projectDirHandle.getFileHandle(argFile, {create: true});
+			return fileHandle;
+		} else {
+			return null;
+		}
 	}
 	async createProjectFile() {
-		let projectFile = await this.createFile("project.xml");
-		let writable = await projectFile.createWritable();
-		let serializer = new XMLSerializer();
-		let xmlString = serializer.serializeToString(this.createXML());
-		await writable.write(xmlString);
-		await writable.close();
+		if (!noFile) {
+			let projectFile = await this.createFile("project.xml");
+			let writable = await projectFile.createWritable();
+			let serializer = new XMLSerializer();
+			let xmlString = serializer.serializeToString(this.xml);
+			await writable.write(xmlString);
+			await writable.close();
+		} else {
+			return null;
+		}
 	}
-	createXML() {
-		let XML = document.implementation.createDocument(null,"leoEngineProject");
-		return XML;
+	async createScene(argName = "scene"+scenes.length,argWidth = 320, argHeight = 240) {
+		new Content(argName,new RenderWindow(argWidth,argHeight,this.name));
+		
+	}
+	async createAsset(argAsset,argID) {
+
 	}
 }
 
@@ -104,13 +145,22 @@ getRecentProjectsFromCookies();
 /**Exibe o prompt ao usuário para criar um novo projeto, e gera a estrutura de pastas.
  */
 async function createNewProject() {
-	let projectName = window.prompt("Digite um nome para o novo projeto:", getRandomName());
-	let directoryHandle = await window.showDirectoryPicker();
-	directoryHandle.getDirectoryHandle(`${projectName}.leo`, {create: true});
+	let projectName = getRandomName();
+	let directoryHandle = null;
+	if (!noFile) {
+		projectName = window.prompt("Digite um nome para o novo projeto:", projectName);
+		directoryHandle = await window.showDirectoryPicker();
+		directoryHandle.getDirectoryHandle(`${projectName}.leo`, {create: true});
+	}
 	project = new Project(directoryHandle,projectName);
 	await project.createProjectFile();
-	console.log("Pronto!");
+	console.log("NEW PROJECT CREATED - "+project.name);
 	dialogWelcome.close();
+}
+
+if (noFile) {
+	console.log("NO FILE PROJECT ENABLED");
+	createNewProject();
 }
 //#endregion
 
