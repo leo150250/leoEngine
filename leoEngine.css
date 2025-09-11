@@ -6,6 +6,7 @@ body {
 	align-items: center;
 	color: #FFF;
 	font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: #101d42;
 }
 fieldset {
 	flex-grow: 2;
@@ -16,6 +17,22 @@ fieldset {
 fieldset legend {
 	background-color: #5262cf80;
 	padding: 0.25em 0.5em;
+}
+#assetList .asset {
+	display: list-item;
+	list-style-type: disc;
+    text-indent: 0.5em;
+    list-style-position: inside;
+}
+#assetList .asset::marker {
+	color: #5262cf;
+}
+#assetList .asset:hover {
+	background-color: #5262cf40;
+	cursor: pointer;
+}
+#assetList .asset.selected {
+	background-color: #5262cf80;
 }
 button {
 	color: #FFF;
@@ -96,7 +113,7 @@ dialog .buttons.grid > button {
 }
 .mfc-topbar {
 	height: 40px;
-	background: linear-gradient(90deg, #23234a 60%, #1a1a36 100%);
+	/* background: linear-gradient(90deg, #23234a 60%, #1a1a36 100%); */
 	color: #fff;
 	display: flex;
 	align-items: center;
@@ -113,7 +130,7 @@ dialog .buttons.grid > button {
 }
 .mfc-left, .mfc-right {
 	width: 220px;
-	background: #18183a;
+	/* background: #18183a; */
 	border-right: 1px solid #23234a;
 	border-left: 1px solid #23234a;
 	display: flex;
@@ -128,20 +145,36 @@ dialog .buttons.grid > button {
 }
 .mfc-center {
 	flex: 1;
-	background: #22224a;
+	/* background: #22224a; */
 	display: flex;
 	flex-direction: column;
 	padding: 0.5rem;
 	overflow-y: auto;
 }
 .mfc-bottom {
-	height: 80px;
-	background: #18183a;
+	height: 10em;
+	background-color: #18183a;
+	background-image: url("fundo.png");
+	background-attachment: local;
 	border-top: 2px solid #5262cf;
 	color: #fff;
 	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-	display: flex;
-	align-items: center;
-	padding: 0 1rem;
 	box-shadow: 0 -2px 8px #0003;
+}
+#log {
+	padding: 0.5em;
+	font-size: 0.75em;
+	font-family: monospace;
+	overflow-y: scroll;
+}
+#log .log-message {
+	display: block;
+	margin-top: 0.25em;
+}
+#log .log-message.error {
+	background-color: #f55;
+	color: #fff;
+}
+#log .log-message.warn {
+	color: #fa5;
 }

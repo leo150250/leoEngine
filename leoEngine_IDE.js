@@ -1,18 +1,62 @@
-onIDE = true;
-noFile = true;
-
-const dialogWelcome = document.getElementById("welcome");
-const divRecentProjectsList = document.getElementById("recentProjectsList");
 const divAssetList = document.getElementById("assetList");
 
+onIDE = true;
+noFile = true;
 if (!noFile) {
 	dialogWelcome.showModal();
 }
+const dialogWelcome = document.getElementById("welcome");
+const divRecentProjectsList = document.getElementById("recentProjectsList");
+
+//#region Log
+const divLog = document.getElementById("log");
+var logScroll = true;
+function log(argText,argType="log") {
+	let msg = document.createElement("div");
+	msg.innerText = argText;
+	msg.classList.add("log-message");
+	switch (argType) {
+		case "warn": msg.classList.add("warn"); break;
+		case "warn": msg.classList.add("error"); break;
+	}
+	divLog.appendChild(msg);
+	if (logScroll) {
+		msg.scrollIntoView({
+			behavior: "smooth",
+			block: "end",
+			inline: "end"
+		});
+	}
+}
+divLog.addEventListener("wheel",(e)=>{
+	logScroll = false;
+	if (divLog.scrollHeight - (divLog.clientHeight + (divLog.clientTop * 2)) == divLog.scrollTop) {
+		logScroll = true;
+	}
+});
+const defaultConsoleLog = console.log;
+console.log = function(...args) {
+	defaultConsoleLog.apply(console, args);
+	log(args.join(" "));
+};
+const defaultConsoleWarn = console.warn;
+console.warn = function(...args) {
+	defaultConsoleWarn.apply(console, args);
+	log(args.join(" "),"warn");
+};
+const defaultConsoleError = console.error;
+console.error = function(...args) {
+	defaultConsoleError.apply(console, args);
+	log(args.join(" "),"error");
+};
+//#endregion
+
 var arquivos = [];
 var projetosRecentes = [];
 var project = null;
 var dom = document.implementation.createDocument(null,"leoEngineProject");
 var content = {};
+var contentSelected = null;
 class Content {
 	constructor(argHandle,argObject) {
 		this.handle = argHandle;
@@ -20,14 +64,29 @@ class Content {
 		this.type = typeof argObject;
 		this.file = null;
 		this.elAsset = document.createElement("div");
+		this.elAsset.classList.add("asset");
 		this.elAsset.classList.add(this.object.constructor.name);
 		this.elAsset.innerHTML = this.handle;
+		this.elAsset.onclick = ()=>{
+			selectContent(this);
+		}
 		divAssetList.appendChild(this.elAsset);
 
 		if (!noFile) {
 			this.file = project.createFile(this.type + "/" + this.handle + ".xml");
 		}
 		content[this.handle] = this;
+	}
+	select() {
+		if (contentSelected!=null) {
+			contentSelected.deselect();
+		}
+		this.elAsset.classList.add("selected");
+		contentSelected = this;
+	}
+	deselect() {
+		this.elAsset.classList.remove("selected");
+		contentSelected = null;
 	}
 }
 
@@ -121,6 +180,9 @@ function getRandomName() {
 	return combinedString;
 }
 
+function selectContent(argContent) {
+	argContent.select();
+}
 
 //#region Gerenciamento dos projetos
 
@@ -159,9 +221,13 @@ async function createNewProject() {
 }
 
 if (noFile) {
-	console.log("NO FILE PROJECT ENABLED");
+	console.warn("NO FILE PROJECT ENABLED");
 	createNewProject();
 }
 //#endregion
 
 //accessLocalFolder();
+
+setInterval((e)=>{
+	console.log(getRandomName());
+},500);
