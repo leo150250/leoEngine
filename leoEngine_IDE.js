@@ -1,5 +1,4 @@
 const divAssetList = document.getElementById("assetList");
-
 onIDE = true;
 noFile = true;
 if (!noFile) {
@@ -7,10 +6,13 @@ if (!noFile) {
 }
 const dialogWelcome = document.getElementById("welcome");
 const divRecentProjectsList = document.getElementById("recentProjectsList");
+const fieldsetCentralField = document.getElementById("centralField");
+const legendCentralLegend = document.getElementById("centralLegend");
 
 //#region Log
 const divLog = document.getElementById("log");
 const buttonLogEnd = document.getElementById("logEnd");
+buttonLogEnd.style.display = "none";
 var logScroll = true;
 function log(argText,argType="log") {
 	let msg = document.createElement("div");
@@ -39,6 +41,8 @@ function logEnd() {
 function logClear() {
 	divLog.innerHTML = "";
 	divLog.appendChild(buttonLogEnd);
+	logEnd();
+	buttonLogEnd.style.display = "none";
 }
 divLog.addEventListener("scroll",(e)=>{
 	logScroll = false;
@@ -86,9 +90,35 @@ class Content {
 		this.elAsset.classList.add(this.object.constructor.name);
 		this.elAsset.innerHTML = this.handle;
 		this.elAsset.onclick = ()=>{
-			selectContent(this);
+			this.select();
 		}
 		divAssetList.appendChild(this.elAsset);
+
+		this.elLegend = document.createElement("button");
+		this.elLegend.classList.add("tab");
+		this.elLegend.innerHTML = this.handle;
+		this.elLegend.onclick = (e)=>{
+			if (e.target == this.elLegend) {
+				this.select();
+			}
+		}
+		this.elLegendClose = document.createElement("button");
+		this.elLegendClose.innerHTML = "✖";
+		this.elLegend.appendChild(this.elLegendClose);
+		this.elLegendClose.onclick = (e)=>{
+			if (contentSelected == this) {
+				let nextSelection = this.elLegend.nextSibling;
+				if (nextSelection == null) {
+					nextSelection = this.elLegend.previousSibling;
+				}
+				if (nextSelection != null) {
+					nextSelection.click(e);
+				} else {
+					this.deselect();
+				}
+			}
+			legendCentralLegend.removeChild(this.elLegend);
+		}
 
 		if (!noFile) {
 			this.file = project.createFile(this.type + "/" + this.handle + ".xml");
@@ -99,11 +129,16 @@ class Content {
 		if (contentSelected!=null) {
 			contentSelected.deselect();
 		}
+		if (this.elLegend.parentElement != legendCentralLegend) {
+			legendCentralLegend.appendChild(this.elLegend);
+		}
 		this.elAsset.classList.add("selected");
+		this.elLegend.classList.add("selected");
 		contentSelected = this;
 	}
 	deselect() {
 		this.elAsset.classList.remove("selected");
+		this.elLegend.classList.remove("selected");
 		contentSelected = null;
 	}
 }
@@ -116,7 +151,10 @@ class Project {
 		this.project = dom.createElement("project");
 		this.project.setAttribute("name",this.name);
 		this.xml.appendChild(this.project);
+		let cenaSelecionar = this.createScene();
 		this.createScene();
+		this.createScene();
+		cenaSelecionar.select();
 	}
 	async createFile(argFile,argDir = "") {
 		if (!noFile) {
@@ -139,8 +177,8 @@ class Project {
 			return null;
 		}
 	}
-	async createScene(argName = "scene"+scenes.length,argWidth = 320, argHeight = 240) {
-		new Content(argName,new RenderWindow(argWidth,argHeight,this.name));
+	createScene(argName = "scene"+scenes.length,argWidth = 320, argHeight = 240) {
+		return new Content(argName,new RenderWindow(argWidth,argHeight,this.name));
 		
 	}
 	async createAsset(argAsset,argID) {
@@ -198,10 +236,6 @@ function getRandomName() {
 	return combinedString;
 }
 
-function selectContent(argContent) {
-	argContent.select();
-}
-
 //#region Gerenciamento dos projetos
 
 /* Em navegador, obter caminhos absolutos do sistema de arquivos do computador não é possível. Mas usando javascript no back-end dá
@@ -246,7 +280,4 @@ if (noFile) {
 
 //accessLocalFolder();
 
-setInterval((e)=>{
-	console.log(getRandomName());
-	//divLog.scrollHeight - (divLog.clientHeight + (divLog.clientTop * 2)) == divLog.scrollTop;
-},500);
+console.log("START LeoEngineIDE - 0.0.0.1");

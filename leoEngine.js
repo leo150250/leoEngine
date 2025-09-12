@@ -1,8 +1,11 @@
 //Variáveis
-var onIDE = false;
+var leoEngineVersion = "0.0.0.2";
+if (typeof onIDE == 'undefined') {
+	onIDE = false;
+}
 var canvas = Element;
 var ctx = CanvasRenderingContext2D;
-console.log("START LeoWebEngine 0.0.0.1");
+//Constantes
 const C = {
 	BLACK:		"#000000",
 	GRAY:		"#808080",
@@ -60,6 +63,11 @@ class Loader {
 		this.run = false;
 		this.norun = true;
 		setTimeout(()=>{this.isRunning()},500);
+		console.log("START LeoEngine "+leoEngineVersion);
+		//Registro prévio de botões do mouse
+		mouseCheck(0);
+		mouseCheck(1);
+		mouseCheck(2);
 	}
 	isRunning() {
 		if ((!this.run) && (this.norun) && (!onIDE)) {
@@ -81,7 +89,7 @@ class Loader {
 		this.loaders--;
 	}
 }
-const loader = new Loader();
+var loader = null;
 var assets = [];
 class Asset {
 	constructor() {
@@ -814,31 +822,41 @@ function mouseHover(argPos1,argPos2) {
 	let checkpos = _m.x >= minX && _m.x <= maxX && _m.y >= minY && _m.y <= maxY;
 	return checkpos;
 }
-//Registro prévio de botões do mouse
-mouseCheck(0);
-mouseCheck(1);
-mouseCheck(2);
 //#endregion
 
 //#endregion
 
 //Preparo da HUD da LeoEngine
-const leoEngineCSS = document.createElement("link");
-leoEngineCSS.href = "leoEngine.css";
-leoEngineCSS.rel = "stylesheet";
-leoEngineCSS.type = "text/css";
-const scripts = document.getElementsByTagName("script");
-let engineScriptSrc = "";
-for (let script of scripts) {
-	if (script.src && script.src.includes("leoEngine.js")) {
-		engineScriptSrc = script.src;
+// Verifica se leoEngine.css já foi inserido
+let cssAlreadyLoaded = false;
+for (let link of document.getElementsByTagName("link")) {
+	if (link.href && link.href.includes("leoEngine.css")) {
+		cssAlreadyLoaded = true;
 		break;
 	}
 }
-if (engineScriptSrc) {
-	const pathParts = engineScriptSrc.split("/");
-	pathParts.pop(); // remove 'leoEngine.js'
-	const relativePath = pathParts.join("/");
-	leoEngineCSS.href = relativePath + "/leoEngine.css";
+if (!cssAlreadyLoaded) {
+	const leoEngineCSS = document.createElement("link");
+	leoEngineCSS.href = "leoEngine.css";
+	leoEngineCSS.rel = "stylesheet";
+	leoEngineCSS.type = "text/css";
+	const scripts = document.getElementsByTagName("script");
+	let engineScriptSrc = "";
+	for (let script of scripts) {
+		if (script.src && script.src.includes("leoEngine.js")) {
+			engineScriptSrc = script.src;
+			break;
+		}
+	}
+	if (engineScriptSrc) {
+		const pathParts = engineScriptSrc.split("/");
+		pathParts.pop(); // remove 'leoEngine.js'
+		const relativePath = pathParts.join("/");
+		leoEngineCSS.href = relativePath + "/leoEngine.css";
+	}
+	document.head.appendChild(leoEngineCSS);
 }
-document.head.appendChild(leoEngineCSS);
+
+if (!onIDE) {
+	loader = new Loader();
+}

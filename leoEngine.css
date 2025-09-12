@@ -13,10 +13,37 @@ fieldset {
 	margin: 0px;
 	border-color: #5262cf80;
 	padding: 0.25em;
+	border-left: none;
+	border-right: none;
 }
-fieldset legend {
+fieldset legend, fieldset legend.tabContainer button.tab.selected {
 	background-color: #5262cf80;
 	padding: 0.25em 0.5em;
+}
+fieldset legend.tabContainer {
+	display: flex;
+	margin-bottom: 0.5em;
+	background: none;
+	padding: 0px;
+	padding-top: 1px;
+}
+fieldset legend.tabContainer button.tab {
+	border: 1px solid #5262cf80;
+	padding: 0.25em 0.5em;
+	cursor: pointer;
+	user-select: none;
+	position: relative;
+	font-size: 1em;
+}
+fieldset legend.tabContainer button.tab button {
+	float: right;
+	width: auto;
+	height: auto;
+	border: none;
+	position: relative;
+	left: 0.5em;
+	padding: 0.1em 0.25em;
+	background-color: transparent;
 }
 #assetList .asset {
 	display: list-item;
@@ -145,7 +172,7 @@ dialog .buttons.grid > button {
 }
 .mfc-center {
 	flex: 1;
-	/* background: #22224a; */
+	background: #0c0c24;
 	display: flex;
 	flex-direction: column;
 	overflow-y: auto;
@@ -173,8 +200,14 @@ dialog .buttons.grid > button {
 	background-color: #f55;
 	color: #fff;
 }
+#log .log-message.error::before {
+	content: "✖ ";
+}
 #log .log-message.warn {
 	color: #fa5;
+}
+#log .log-message.warn::before {
+	content: "⚠ ";
 }
 #log #logEnd {
 	position: fixed;

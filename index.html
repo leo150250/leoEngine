@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>LeoEngine IDE</title>
-		<link rel="stylesheet" href="leoEngine.css">
+		<link href="http://localhost/leoEngine/leoEngine.css" rel="stylesheet" type="text/css">
 	</head>
 	<body>
 		<dialog id="welcome">
@@ -28,6 +28,7 @@
 				</div>
 				<div class="mfc-center">
 					<fieldset id="centralField">
+						<legend id="centralLegend" class="tabContainer"></legend>
 					</fieldset>
 				</div>
 				<div class="mfc-right">
@@ -41,6 +42,9 @@
 				<button type="button" id="logEnd" onclick="logEnd()">↓</button>
 			</div>
 		</div>
+		<script>
+			onIDE = true;
+		</script>
 		<script src="leoEngine.js"></script>
 		<script src="leoEngine_IDE.js"></script>
 	</body>
