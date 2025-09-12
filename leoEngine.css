@@ -148,7 +148,6 @@ dialog .buttons.grid > button {
 	/* background: #22224a; */
 	display: flex;
 	flex-direction: column;
-	padding: 0.5rem;
 	overflow-y: auto;
 }
 .mfc-bottom {
@@ -169,7 +168,6 @@ dialog .buttons.grid > button {
 }
 #log .log-message {
 	display: block;
-	margin-top: 0.25em;
 }
 #log .log-message.error {
 	background-color: #f55;
@@ -177,4 +175,10 @@ dialog .buttons.grid > button {
 }
 #log .log-message.warn {
 	color: #fa5;
+}
+#log #logEnd {
+	position: fixed;
+	bottom: 0px;
+	right: 1.5em;
+	width: 3em;
 }

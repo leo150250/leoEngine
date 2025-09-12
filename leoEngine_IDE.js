@@ -10,6 +10,7 @@ const divRecentProjectsList = document.getElementById("recentProjectsList");
 
 //#region Log
 const divLog = document.getElementById("log");
+const buttonLogEnd = document.getElementById("logEnd");
 var logScroll = true;
 function log(argText,argType="log") {
 	let msg = document.createElement("div");
@@ -22,16 +23,33 @@ function log(argText,argType="log") {
 	divLog.appendChild(msg);
 	if (logScroll) {
 		msg.scrollIntoView({
-			behavior: "smooth",
+			behavior: "instant",
 			block: "end",
 			inline: "end"
 		});
 	}
 }
-divLog.addEventListener("wheel",(e)=>{
+function logEnd() {
+	divLog.scrollTo({
+		top: divLog.scrollHeight,
+		behavior: "smooth"
+	});
+	logScroll = true;
+}
+function logClear() {
+	divLog.innerHTML = "";
+	divLog.appendChild(buttonLogEnd);
+}
+divLog.addEventListener("scroll",(e)=>{
 	logScroll = false;
-	if (divLog.scrollHeight - (divLog.clientHeight + (divLog.clientTop * 2)) == divLog.scrollTop) {
+	//defaultConsoleLog(divLog.scrollHeight);
+	if (divLog.scrollHeight - divLog.scrollTop - divLog.clientHeight - 11 <= 0) {
 		logScroll = true;
+	}
+	if (!logScroll) {
+		buttonLogEnd.style.display = "block";
+	} else {
+		buttonLogEnd.style.display = "none";
 	}
 });
 const defaultConsoleLog = console.log;
@@ -230,4 +248,5 @@ if (noFile) {
 
 setInterval((e)=>{
 	console.log(getRandomName());
+	//divLog.scrollHeight - (divLog.clientHeight + (divLog.clientTop * 2)) == divLog.scrollTop;
 },500);
